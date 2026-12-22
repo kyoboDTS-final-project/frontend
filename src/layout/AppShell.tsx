@@ -12,7 +12,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const navigate = useNavigate()
   const location = useLocation()
   const [actionsSlot, setActionsSlot] = useState<HTMLDivElement | null>(null)
-  const currentItem = NAV_ITEMS.find((item) => location.pathname.endsWith(`/${item.path}`))
+  const currentItem = NAV_ITEMS.find((item) => item.path === location.pathname)
   const orgInitial = organization?.name.slice(0, 1) ?? ''
 
   return (
@@ -30,7 +30,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 className={styles.orgSwitch}
                 onClick={() => {
                   setOrganization(null)
-                  navigate(paths.orgs)
+                  navigate(paths.selectOrg)
                 }}
               >
                 조직 변경하기

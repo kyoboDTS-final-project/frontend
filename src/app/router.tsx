@@ -12,20 +12,18 @@ export const router = createBrowserRouter([
       { path: 'login', element: null },
       { path: 'signup', element: null },
       { path: 'find-account', element: null },
-      { path: 'orgs', element: null },
+      { path: 'select-org', element: null },
     ],
   },
   {
-    path: 'orgs/:orgId',
     element: <OrgLayout />,
     children: [
-      { index: true, element: <Navigate to="exams" replace /> },
       { path: 'exams', element: <ExamsPage /> },
       { path: 'exam-categories', element: null },
       { path: 'authoring', element: null },
       { path: 'grading', element: null },
       { path: 'stats', element: null },
-      { path: 'members', element: null },
+      { path: 'orgs', element: null },
     ],
   },
 ])

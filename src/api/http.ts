@@ -1,11 +1,14 @@
-import { API_BASE_URL, AUTH_BASE_URL } from './config'
+export function readBaseUrl(value: string | undefined, fallback: string) {
+  const url = value?.trim() || fallback
+  return url.replace(/\/$/, '')
+}
 
 function joinUrl(base: string, path: string) {
   const normalized = path.startsWith('/') ? path : `/${path}`
   return `${base}${normalized}`
 }
 
-function request(base: string, path: string, init: RequestInit = {}) {
+export function request(base: string, path: string, init: RequestInit = {}) {
   const headers = new Headers(init.headers)
   if (!headers.has('Accept')) {
     headers.set('Accept', 'application/json')
@@ -19,12 +22,4 @@ function request(base: string, path: string, init: RequestInit = {}) {
     credentials: 'include',
     headers,
   })
-}
-
-export function apiFetch(path: string, init?: RequestInit) {
-  return request(API_BASE_URL, path, init)
-}
-
-export function authFetch(path: string, init?: RequestInit) {
-  return request(AUTH_BASE_URL, path, init)
 }

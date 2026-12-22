@@ -1,0 +1,188 @@
+.shell {
+  display: flex;
+  min-height: 100svh;
+  background: var(--color-bg-page);
+}
+
+.sidebar {
+  width: 232px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-surface);
+  border-right: 1px solid var(--color-border-default);
+}
+
+.org {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-16);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--color-gray-900);
+  color: var(--color-text-inverse);
+  font: var(--font-tab);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.orgMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.orgName {
+  font: var(--font-logo);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.orgSwitch {
+  border: 0;
+  padding: 0;
+  background: none;
+  font: var(--font-caption);
+  color: var(--color-text-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.orgSwitch:hover,
+.orgSwitch:focus-visible {
+  color: var(--color-text-secondary);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-8) var(--space-12);
+}
+
+.navItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font: var(--font-body);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+}
+
+.navItem:hover,
+.navItem:focus-visible {
+  background: var(--color-gray-50);
+}
+
+.navItemActive {
+  font: var(--font-tab);
+  color: var(--color-text-primary);
+}
+
+.navItemActive::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2px;
+  height: 16px;
+  border-radius: 1px;
+  background: var(--color-text-primary);
+  transform: translateY(-50%);
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.userSlot {
+  margin-top: auto;
+  margin-bottom: var(--space-16);
+  margin-inline: var(--space-16);
+}
+
+.userCard {
+  min-height: 52px;
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--color-gray-100);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.userFallback {
+  font: var(--font-label);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.userName {
+  font: var(--font-label);
+  color: var(--color-text-primary);
+}
+
+.userEmail {
+  margin-top: 2px;
+  font: var(--font-caption);
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-24);
+  background: var(--color-bg-surface);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.title {
+  font: var(--font-logo);
+  color: var(--color-text-primary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.navItem:focus-visible,
+.orgSwitch:focus-visible {
+  outline: 2px solid var(--color-green-500);
+  outline-offset: 2px;
+}
+
+.content {
+  flex: 1;
+  background: var(--color-bg-page);
+}

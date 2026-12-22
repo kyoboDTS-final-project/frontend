@@ -1,0 +1,29 @@
+import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { paths } from './paths'
+import { AuthLayout } from '../layout/AuthLayout'
+import { OrgLayout } from '../layout/AppShell'
+import { ExamsPage } from '../pages/ExamsPage'
+
+export const router = createBrowserRouter([
+  { path: '/', element: <Navigate to={paths.login} replace /> },
+  {
+    element: <AuthLayout />,
+    children: [
+      { path: 'login', element: null },
+      { path: 'signup', element: null },
+      { path: 'find-account', element: null },
+      { path: 'select-org', element: null },
+    ],
+  },
+  {
+    element: <OrgLayout />,
+    children: [
+      { path: 'exams', element: <ExamsPage /> },
+      { path: 'exam-categories', element: null },
+      { path: 'authoring', element: null },
+      { path: 'grading', element: null },
+      { path: 'stats', element: null },
+      { path: 'orgs', element: null },
+    ],
+  },
+])

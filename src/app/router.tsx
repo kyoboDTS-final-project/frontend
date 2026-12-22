@@ -1,7 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { paths } from './paths'
 import { AuthLayout } from '../layout/AuthLayout'
-import { OrgLayout } from '../layout/OrgLayout'
+import { OrgLayout } from '../layout/AppShell'
 import { ExamsPage } from '../pages/ExamsPage'
 
 export const router = createBrowserRouter([

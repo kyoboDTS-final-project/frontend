@@ -1,4 +1,4 @@
-import { paths } from '../app/paths'
+import { paths } from '../../app/paths'
 
 export const NAV_ITEMS = [
   { id: 'exams', label: '시험', path: paths.exams },

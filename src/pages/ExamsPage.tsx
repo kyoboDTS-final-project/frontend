@@ -1,4 +1,4 @@
-import { HeaderActions } from '../layout/HeaderActions'
+import { HeaderActions } from '../layout/AppShell'
 import { TopbarButton } from '../shared/TopbarButton'
 
 export function ExamsPage() {

@@ -27,6 +27,20 @@ function ExamIcon({ className }: IconProps) {
   )
 }
 
+function ExamCategoryIcon({ className }: IconProps) {
+  return (
+    <svg className={className} width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M4 8.25A2.25 2.25 0 0 1 6.25 6h3.2c.4 0 .78.17 1.04.46L11.6 8h6.15A2.25 2.25 0 0 1 20 10.25v7.5A2.25 2.25 0 0 1 17.75 20H6.25A2.25 2.25 0 0 1 4 17.75V8.25Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 function AuthoringIcon({ className }: IconProps) {
   return (
     <svg className={className} width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -106,6 +120,7 @@ function OrgIcon({ className }: IconProps) {
 
 const ICONS: Record<NavId, (props: IconProps) => ReactElement> = {
   exams: ExamIcon,
+  'exam-categories': ExamCategoryIcon,
   authoring: AuthoringIcon,
   grading: GradingIcon,
   stats: StatsIcon,

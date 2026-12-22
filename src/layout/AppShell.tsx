@@ -52,12 +52,16 @@ export function AppShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className={styles.userSlot}>
-            {admin ? (
-              <div className={styles.userCard}>
-                <div className={styles.userName}>{admin.name}</div>
-                <div className={styles.userEmail}>{admin.email}</div>
-              </div>
-            ) : null}
+            <div className={styles.userCard}>
+              {admin ? (
+                <>
+                  <div className={styles.userName}>{admin.name}</div>
+                  <div className={styles.userEmail}>{admin.email}</div>
+                </>
+              ) : (
+                <div className={styles.userFallback}>재로그인 필요</div>
+              )}
+            </div>
           </div>
         </aside>
         <div className={styles.main}>

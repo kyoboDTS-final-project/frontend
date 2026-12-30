@@ -54,16 +54,16 @@ export function SelectOrgPage({ admin }: { admin: AdminProfile | null }) {
         ) : (
           <ul className={styles.list}>
             {items.map((org) => (
-              <li key={org.organizationId} className={styles.row}>
-                <div className={styles.org}>
-                  <span className={styles.orgName}>{org.name}</span>
+              <li key={org.organizationId}>
+                <button type="button" className={styles.row} onClick={() => enter(org)}>
+                  <div className={styles.org}>
+                    <span className={styles.orgName}>{org.name}</span>
                     {admin?.id === org.superAdminId
                       ? <span className={styles.role}>관리자</span>
                       : <span className={styles.role}>조직원</span>
                     }
-                </div>
-                <button type="button" className={styles.enter} onClick={() => enter(org)}>
-                  입장
+                  </div>
+                  <span className={styles.enter}>입장</span>
                 </button>
               </li>
             ))}

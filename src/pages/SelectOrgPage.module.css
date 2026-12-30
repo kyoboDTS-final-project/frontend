@@ -36,12 +36,15 @@
 }
 
 .list {
+  --org-row-height: 64px;
   margin: 0;
   padding: 0;
   list-style: none;
+  max-height: calc(var(--org-row-height) * 5);
+  overflow-x: hidden;
+  overflow-y: auto;
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-lg);
-  overflow: hidden;
 }
 
 .row {
@@ -49,7 +52,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-16);
-  min-height: 64px;
+  min-height: var(--org-row-height);
   padding: 12px 16px;
 }
 

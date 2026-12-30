@@ -1,9 +1,11 @@
 export type AdminProfile = {
+  id: number
   name: string
   email: string
 }
 
 export type Organization = {
-  id: string
+  id: number
   name: string
+  superAdminId: number
 }

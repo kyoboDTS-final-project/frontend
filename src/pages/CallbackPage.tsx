@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { exchangeCode } from '../api/token'
+import { exchangeCode, getTokenAdmin } from '../api/token'
 import { paths } from '../app/paths'
+import { useSession } from '../session/useSession'
 
 export function CallbackPage() {
     const navigate = useNavigate()
+    const { setAdmin } = useSession()
     const [failed, setFailed] = useState(false)
     const started = useRef(false)
 
@@ -12,11 +14,20 @@ export function CallbackPage() {
         if (started.current) return
         started.current = true
 
-        exchangeCode()
-            .then(() => navigate(paths.selectOrg, { replace: true }))
-            .catch(() => setFailed(true))
+        async function run() {
+            try {
+                await exchangeCode()
+                const admin = getTokenAdmin()
+                if (!admin) throw new Error('관리자 정보가 없습니다.')
+                setAdmin(admin)
+                navigate(paths.selectOrg, { replace: true })
+            } catch {
+                setFailed(true)
+            }
+        }
+        void run()
 
-    }, [navigate])
+    }, [navigate, setAdmin])
     if (failed) {
         return (
             <p>

@@ -8,7 +8,7 @@ function joinUrl(base: string, path: string) {
   return `${base}${normalized}`
 }
 
-export function request(base: string, path: string, init: RequestInit = {}) {
+export async function request(base: string, path: string, init: RequestInit = {}) {
   const headers = new Headers(init.headers)
   if (!headers.has('Accept')) {
     headers.set('Accept', 'application/json')
@@ -17,7 +17,7 @@ export function request(base: string, path: string, init: RequestInit = {}) {
     headers.set('Content-Type', 'application/json')
   }
 
-  return fetch(joinUrl(base, path), {
+  return await fetch(joinUrl(base, path), {
     ...init,
     credentials: 'include',
     headers,

@@ -25,5 +25,5 @@ export async function login(email: string, password: string): Promise<LoginResul
     })
 
     // 3. 서버의 응답(JSON)을 돌려준다
-    return response.json()
+    return await response.json()
 }

@@ -1,32 +1,78 @@
-import { useEffect, useRef, useState } from 'react'
-import { getOrganizations, type OrganizationItem } from '../api/organizations'
+import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { listOrganizations, type Organization } from '../api/organizations'
+import { paths } from '../app/paths'
+import { useSession } from '../session/useSession'
+import type { AdminProfile } from '../session/session-types'
+import styles from './SelectOrgPage.module.css'
+import { welcomeMessage } from './selectOrg'
 
-export function SelectOrgPage() {
-    const [organizations, setOrganizations] = useState<OrganizationItem[] | null>(null)
-    const [failed, setFailed] = useState(false)
-    const started = useRef(false)
+export function SelectOrgRoute() {
+  const { admin } = useSession()
+  return <SelectOrgPage admin={admin} />
+}
 
-    useEffect(() => {
-        if (started.current) return
-        started.current = true
+export function SelectOrgPage({ admin }: { admin: AdminProfile | null }) {
+  const { setOrganization } = useSession();
+  const navigate = useNavigate();
+  const [items, setItems] = useState<Organization[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-        getOrganizations()
-            .then((list) => setOrganizations(list))
-            .catch(() => setFailed(true))
-    }, [])
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      try {
+        const list = await listOrganizations();
+        if (!cancelled) setItems(list);
+      } catch {
+        if (!cancelled) setError('조직 목록을 불러오지 못했습니다.');
+      }
+    }
+    void load()
+    return () => {
+      cancelled = true;
+    }
+  }, [])
 
-    if (failed) return <p>조직 목록을 불러오지 못했습니다.</p>
-    if (organizations === null) return <p>불러오는 중입니다...</p>
-    if (organizations.length === 0) return <p>속한 조직이 없습니다.</p>
+  function enter(org: Organization) {
+    setOrganization({ id: org.organizationId, name: org.name, superAdminId: org.superAdminId });
+    navigate(paths.exams);
+  }
 
-    return (
-        <main>
-            <h1>조직 목록</h1>
-            <ul>
-                {organizations.map((organization) => (
-                    <li key={organization.organizationId}>{organization.name}</li>
-                ))}
-            </ul>
-        </main>
-    )
+  return (
+    <main className={styles.area}>
+      <section className={styles.card}>
+        <h1 className={styles.title}>{welcomeMessage(admin?.name)}</h1>
+        {error ? (
+          <p className={styles.status} role="alert">
+            {error}
+          </p>
+        ) : items === null ? (
+          <p className={styles.status}>불러오는 중입니다.</p>
+        ) : items.length === 0 ? (
+          <p className={styles.status}>속한 조직이 없습니다.</p>
+        ) : (
+          <ul className={styles.list}>
+            {items.map((org) => (
+              <li key={org.organizationId} className={styles.row}>
+                <div className={styles.org}>
+                  <span className={styles.orgName}>{org.name}</span>
+                    {admin?.id === org.superAdminId
+                      ? <span className={styles.role}>관리자</span>
+                      : <span className={styles.role}>조직원</span>
+                    }
+                </div>
+                <button type="button" className={styles.enter} onClick={() => enter(org)}>
+                  입장
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <button type="button" className={styles.create}>
+          + 새 조직 생성하기
+        </button>
+      </section>
+    </main>
+  )
 }

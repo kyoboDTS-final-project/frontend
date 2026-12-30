@@ -5,7 +5,7 @@ import { OrgLayout } from '../layout/AppShell'
 import { ExamsPage } from '../pages/ExamsPage'
 import { LoginPage } from '../pages/LoginPage'
 import { CallbackPage } from '../pages/CallbackPage'
-import { SelectOrgPage } from '../pages/SelectOrgPage'
+import { SelectOrgRoute } from '../pages/SelectOrgPage'
 
 export const router = createBrowserRouter([
   { path: '/', element: <Navigate to={paths.login} replace /> },
@@ -16,7 +16,7 @@ export const router = createBrowserRouter([
       { path: 'login', element: <LoginPage /> },
       { path: 'signup', element: null },
       { path: 'find-account', element: null },
-      { path: 'select-org', element: <SelectOrgPage/> },
+      { path: 'select-org', element: <SelectOrgRoute /> },
     ],
   },
   {

@@ -119,3 +119,15 @@
 .card .signupLink {
     color: var(--color-text-brand);
 }
+
+.error {
+    display: flex;
+    gap: var(--space-8);
+    margin: 0;
+    color: var(--color-auth-error);
+}
+
+.submit:disabled {
+    opacity: 0.6;
+    cursor: default;
+}

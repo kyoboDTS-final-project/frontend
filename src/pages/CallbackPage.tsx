@@ -13,7 +13,7 @@ export function CallbackPage() {
         started.current = true
 
         exchangeCode()
-            .then(() => navigate(paths.exams, { replace: true }))
+            .then(() => navigate(paths.selectOrg, { replace: true }))
             .catch(() => setFailed(true))
 
     }, [navigate])

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { paths } from '../app/paths'
 import { useState, type SubmitEvent } from 'react'
 import { login } from '../api/login'
+import { startAuthorize } from '../api/authorize'
 import lockIcon from '../assets/icons/lock.svg'
 import mailIcon from '../assets/icons/mail.svg'
 import errorIcon from '../assets/icons/error.svg'
@@ -21,7 +22,7 @@ export function LoginPage() {
     try{
       const result = await login(email,password)
       if(result.success){
-        console.log('로그인 성공')
+        await startAuthorize()
       }else{
         setError(result.message ?? '로그인하지 못했습니다.')
       }

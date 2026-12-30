@@ -3,10 +3,12 @@ import { paths } from './paths'
 import { AuthLayout } from '../layout/AuthLayout'
 import { OrgLayout } from '../layout/AppShell'
 import { ExamsPage } from '../pages/ExamsPage'
-import { LoginPage } from '../pages/LoginPage';
+import { LoginPage } from '../pages/LoginPage'
+import { CallbackPage } from '../pages/CallbackPage'
 
 export const router = createBrowserRouter([
   { path: '/', element: <Navigate to={paths.login} replace /> },
+  { path: 'callback',element:<CallbackPage/>},
   {
     element: <AuthLayout />,
     children: [

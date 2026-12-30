@@ -2,14 +2,23 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { listOrganizations, type Organization } from '../api/organizations'
 import { paths } from '../app/paths'
+import { adminFromAccessToken } from '../session/adminFromToken'
 import { useSession } from '../session/useSession'
 import type { AdminProfile } from '../session/session-types'
 import styles from './SelectOrgPage.module.css'
 import { welcomeMessage } from './selectOrg'
 
 export function SelectOrgRoute() {
-  const { admin } = useSession()
-  return <SelectOrgPage admin={admin} />
+  const { admin, setAdmin } = useSession()
+  const resolved = admin ?? adminFromAccessToken()
+
+  useEffect(() => {
+    if (admin) return
+    const fromToken = adminFromAccessToken()
+    if (fromToken) setAdmin(fromToken)
+  }, [admin, setAdmin])
+
+  return <SelectOrgPage admin={resolved} />
 }
 
 export function SelectOrgPage({ admin }: { admin: AdminProfile | null }) {
@@ -39,6 +48,7 @@ export function SelectOrgPage({ admin }: { admin: AdminProfile | null }) {
     navigate(paths.exams);
   }
 
+  // TODO: 이름 가져오는 방식 확인 필요 
   return (
     <main className={styles.area}>
       <section className={styles.card}>

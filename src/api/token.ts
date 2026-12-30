@@ -10,36 +10,6 @@ export function getAccessToken() {
 export function getIdToken() {
     return idToken
 }
-
-function decodeJwtPayload(token: string): Record<string, unknown> | null {
-    const segment = token.split('.')[1]
-    if (!segment) return null
-    const padded = segment.replace(/-/g, '+').replace(/_/g, '/')
-    const pad = padded.length % 4 === 0 ? '' : '='.repeat(4 - (padded.length % 4))
-    try {
-        return JSON.parse(atob(padded + pad)) as Record<string, unknown>
-    } catch {
-        return null
-    }
-}
-
-export function getTokenAdmin() {
-    if (!accessToken) return null
-    const payload = decodeJwtPayload(accessToken)
-    if (!payload) return null
-    const id = payload.admin_id
-    if (typeof id !== 'number' || !Number.isFinite(id)) return null
-
-    let name = ''
-    let email = ''
-    if (idToken) {
-        const idPayload = decodeJwtPayload(idToken)
-        if (typeof idPayload?.name === 'string') name = idPayload.name
-        if (typeof idPayload?.email === 'string') email = idPayload.email
-    }
-    return { id, name, email }
-}
-
 export async function exchangeCode() {
     const query = new URLSearchParams(window.location.search)
     const code = query.get('code')

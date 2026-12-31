@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState, type SubmitEvent } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { paths } from '../app/paths'
-import { sendCode, verifyCode } from '../api/signup'
+import { sendCode, verifyCode, signup } from '../api/signup'
 import errorIcon from '../assets/icons/error.svg'
 import lockIcon from '../assets/icons/lock.svg'
 import mailIcon from '../assets/icons/mail.svg'
@@ -17,6 +17,9 @@ function formatTime(seconds: number) {
 }
 
 export function SignupPage() {
+    const navigate = useNavigate()
+    const [name, setName] = useState('')
+    const [submitError, setSubmitError] = useState('')
     const [email, setEmail] = useState('')
     const [code, setCode] = useState('')
     const [emailError, setEmailError] = useState('')
@@ -85,9 +88,33 @@ export function SignupPage() {
             setBusy(false)
         }
     }
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+        event.preventDefault() 
+        setSubmitError('')
+
+        if (!verified) {
+            setEmailError('이메일 인증을 완료해 주세요')
+            return 
+        }
+        if (passwordInvalid || confirmInvalid) return 
+
+        setBusy(true)
+        try {
+            const result = await signup(email, password, name)
+            if (result.success) {
+                navigate(paths.login) 
+            } else {
+                setSubmitError(result.message ?? '가입하지 못했습니다')
+            }
+        } catch {
+            setSubmitError('서버에 연결할 수 없습니다')
+        } finally {
+            setBusy(false)
+        }
+    }
     return (
         <main className={styles.area}>
-            <form className={styles.card}>
+            <form className={styles.card} onSubmit={handleSubmit}>
                 <nav className={styles.tabs}>
                     <Link to={paths.login} className={styles.tab}>
                         로그인
@@ -106,6 +133,8 @@ export function SignupPage() {
                             autoComplete="name"
                             placeholder="이름을 입력해주세요."
                             maxLength={20}
+                            value={name}
+                            onChange={(event) => setName(event.target.value)}
                             required
                         />
                     </div>
@@ -237,8 +266,13 @@ export function SignupPage() {
                         />
                     </div>
                 </div>
-
-                <button type="submit" className={styles.submit}>
+                {submitError && (
+                    <p className={styles.error} role="alert">
+                        <img src={errorIcon} alt="" />
+                        {submitError}
+                    </p>
+                )}
+                <button type="submit" className={styles.submit} disabled={busy}>
                     가입하기
                 </button>
             </form>

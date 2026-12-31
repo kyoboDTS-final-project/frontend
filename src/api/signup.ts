@@ -6,18 +6,18 @@ type SignupResult = {
 }
 
 export async function sendCode(email: string): Promise<SignupResult> {;
-    const resposne = await authFetch('/email-verifications/send',{
+    const response = await authFetch('/email-verifications/send',{
         method: 'POST',
         body: JSON.stringify({email}),
     })
-    return resposne.json()
+    return response.json()
 }
 export async function verifyCode(email: string, code: string): Promise<SignupResult> {
-    const resposne = await authFetch('/email-verifications/verify',{
+    const response = await authFetch('/email-verifications/verify',{
         method:'POST',
         body: JSON.stringify({email,code}),
     })
-    return resposne.json()
+    return response.json()
     
 }
 export async function signup(email: string, password: string, name: string): Promise<SignupResult> {

@@ -83,6 +83,7 @@ export function LoginPage() {
               placeholder="비밀번호를 입력해주세요."
               value={password}
               onChange={(event)=>setPassword(event.target.value)}
+              required
             />
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState, type SubmitEvent } from 'react'
+import { useEffect, useState, useRef, type SubmitEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { paths } from '../app/paths'
 import { sendCode, verifyCode, signup } from '../api/signup'
@@ -18,6 +18,7 @@ function formatTime(seconds: number) {
 
 export function SignupPage() {
     const navigate = useNavigate()
+    const completeDialog = useRef<HTMLDialogElement>(null)
     const [name, setName] = useState('')
     const [submitError, setSubmitError] = useState('')
     const [email, setEmail] = useState('')
@@ -89,20 +90,20 @@ export function SignupPage() {
         }
     }
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-        event.preventDefault() 
+        event.preventDefault()
         setSubmitError('')
 
         if (!verified) {
             setEmailError('이메일 인증을 완료해 주세요')
-            return 
+            return
         }
-        if (passwordInvalid || confirmInvalid) return 
+        if (passwordInvalid || confirmInvalid) return
 
         setBusy(true)
         try {
             const result = await signup(email, password, name)
             if (result.success) {
-                navigate(paths.login) 
+                completeDialog.current?.showModal()
             } else {
                 setSubmitError(result.message ?? '가입하지 못했습니다')
             }
@@ -276,6 +277,18 @@ export function SignupPage() {
                     가입하기
                 </button>
             </form>
+            <dialog
+                ref={completeDialog}
+                className={signupStyles.dialog}
+                aria-labelledby="completeTitle"
+                onClose={() => navigate(paths.login)}
+            >
+                <h2 id="completeTitle">회원가입 완료</h2>
+                <p>회원가입이 완료되었습니다. 로그인해 주세요.</p>
+                <button type="button" className={styles.submit} onClick={() => completeDialog.current?.close()}>
+                    확인
+                </button>
+            </dialog>
         </main>
     )
 }

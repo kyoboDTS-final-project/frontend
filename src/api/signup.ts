@@ -5,7 +5,7 @@ type SignupResult = {
     message?: string
 }
 
-export async function sendCode(email: string): Promise<SignupResult> {;
+export async function sendCode(email: string): Promise<SignupResult> {
     const response = await authFetch('/email-verifications/send',{
         method: 'POST',
         body: JSON.stringify({email}),

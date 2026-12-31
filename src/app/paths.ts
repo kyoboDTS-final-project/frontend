@@ -1,5 +1,6 @@
 export const paths = {
   login: '/login',
+  callback:'/callback',
   signup: '/signup',
   findAccount: '/find-account',
   selectOrg: '/select-org',

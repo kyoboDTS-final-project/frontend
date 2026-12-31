@@ -26,6 +26,9 @@
   --color-text-danger: var(--color-red-500);
   --color-border-default: var(--color-gray-100);
   --color-border-subtle: var(--color-gray-50);
+  --color-auth-text: #536071;
+  --color-auth-border: #d5dce4;
+  --color-auth-error: #a63335;
 
   --font-sans: 'Noto Sans KR', system-ui, sans-serif;
   --font-logo: 700 16px/24px var(--font-sans);

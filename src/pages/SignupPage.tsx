@@ -1,11 +1,90 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { paths } from '../app/paths'
+import { sendCode, verifyCode } from '../api/signup'
+import errorIcon from '../assets/icons/error.svg'
 import lockIcon from '../assets/icons/lock.svg'
 import mailIcon from '../assets/icons/mail.svg'
 import styles from './LoginPage.module.css'
 import signupStyles from './SignupPage.module.css'
 
+const CODE_SECONDS = 5 * 60
+const PASSWORD_RULE = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z\d])[\x21-\x7E]{8,16}$/
+function formatTime(seconds: number) {
+    const minutes = String(Math.floor(seconds / 60)).padStart(2, '0')
+    const rest = String(seconds % 60).padStart(2, '0')
+    return `${minutes}:${rest}`
+}
+
 export function SignupPage() {
+    const [email, setEmail] = useState('')
+    const [code, setCode] = useState('')
+    const [emailError, setEmailError] = useState('')
+    const [codeError, setCodeError] = useState('')
+    const [codeSent, setCodeSent] = useState(false)
+    const [verified, setVerified] = useState(false)
+    const [secondsLeft, setSecondsLeft] = useState(0)
+    const [password, setPassword] = useState('')
+    const [passwordConfirm, setPasswordConfirm] = useState('')
+    const passwordInvalid = password !== '' && !PASSWORD_RULE.test(password)
+    const confirmInvalid = passwordConfirm !== '' && password !== passwordConfirm
+    const [busy, setBusy] = useState(false)
+
+
+    useEffect(() => {
+        if (secondsLeft === 0) return
+        const timer = setTimeout(() => setSecondsLeft(secondsLeft - 1), 1000)
+        return () => clearTimeout(timer)
+    }, [secondsLeft])
+
+    function handleEmailChange(value: string) {
+        setEmail(value)
+        setCode('')
+        setEmailError('')
+        setCodeError('')
+        setCodeSent(false)
+        setVerified(false)
+        setSecondsLeft(0)
+    }
+
+    async function handleSendCode() {
+        setEmailError('')
+        setBusy(true)
+        try {
+            const result = await sendCode(email)
+            if (result.success) {
+                setCode('')
+                setCodeError('')
+                setCodeSent(true)
+                setSecondsLeft(CODE_SECONDS)
+            } else {
+                setEmailError(result.message ?? '인증코드를 보내지 못했습니다')
+            }
+        } catch {
+            setEmailError('서버에 연결할 수 없습니다')
+        } finally {
+            setBusy(false)
+        }
+    }
+
+    async function handleVerifyCode() {
+        setCodeError('')
+        setBusy(true)
+        try {
+            const result = await verifyCode(email, code)
+            if (result.success) {
+                setEmailError('')
+                setVerified(true)
+                setSecondsLeft(0)
+            } else {
+                setCodeError(result.message ?? '인증하지 못했습니다')
+            }
+        } catch {
+            setCodeError('서버에 연결할 수 없습니다')
+        } finally {
+            setBusy(false)
+        }
+    }
     return (
         <main className={styles.area}>
             <form className={styles.card}>
@@ -33,7 +112,15 @@ export function SignupPage() {
                 </div>
 
                 <div className={styles.field}>
-                    <label htmlFor="email">이메일</label>
+                    <div className={styles.labelRow}>
+                        <label htmlFor="email">이메일</label>
+                        {emailError && (
+                            <p className={styles.error} role="alert">
+                                <img src={errorIcon} alt="" />
+                                {emailError}
+                            </p>
+                        )}
+                    </div>
                     <div className={signupStyles.emailRow}>
                         <div className={`${styles.inputBox} ${signupStyles.emailBox}`}>
                             <img src={mailIcon} alt="" />
@@ -42,32 +129,77 @@ export function SignupPage() {
                                 type="email"
                                 autoComplete="username"
                                 placeholder="이메일을 입력해주세요."
+                                value={email}
+                                onChange={(event) => handleEmailChange(event.target.value)}
+                                readOnly={busy}
                                 required
                             />
                         </div>
-                        <button type="button" className={signupStyles.codeButton}>
-                            인증코드 받기
+                        <button
+                            type="button"
+                            className={`${signupStyles.codeButton} ${codeSent ? signupStyles.codeButtonSent : ''}`}
+                            onClick={handleSendCode}
+                            disabled={busy || verified}
+                        >
+                            {codeSent ? '재전송' : '인증코드 받기'}
                         </button>
                     </div>
                 </div>
 
                 <div className={styles.field}>
-                    <label htmlFor="code">인증코드</label>
-                    <div className={styles.inputBox}>
-                        <input
-                            id="code"
-                            type="text"
-                            inputMode="numeric"
-                            autoComplete="one-time-code"
-                            placeholder="인증코드를 입력해주세요."
-                            maxLength={6}
-                            required
-                        />
+                    <div className={`${styles.labelRow} ${codeSent ? signupStyles.codeLabelRow : ''}`}>
+                        <label htmlFor="code">인증코드</label>
+                        {codeError && (
+                            <p className={styles.error} role="alert">
+                                <img src={errorIcon} alt="" />
+                                {codeError}
+                            </p>
+                        )}
+                        {codeSent && !verified && (
+                            <span className={signupStyles.timer}>
+                                남은 시간 <strong>{formatTime(secondsLeft)}</strong>
+                            </span>
+                        )}
+                    </div>
+                    <div className={signupStyles.emailRow}>
+                        <div className={`${styles.inputBox} ${codeSent ? signupStyles.emailBox : signupStyles.codeBox}`}>
+                            <input
+                                id="code"
+                                type="text"
+                                inputMode="numeric"
+                                autoComplete="one-time-code"
+                                placeholder="인증코드를 입력해주세요."
+                                maxLength={6}
+                                value={code}
+                                onChange={(event) => setCode(event.target.value)}
+                                readOnly={busy || verified}
+                                required
+                            />
+                        </div>
+
+                        {codeSent && (
+                            <button
+                                type="button"
+                                className={`${signupStyles.codeButton} ${signupStyles.codeButtonSent}`}
+                                onClick={handleVerifyCode}
+                                disabled={busy || verified}
+                            >
+                                {verified ? '인증 완료' : '인증 확인'}
+                            </button>
+                        )}
                     </div>
                 </div>
 
                 <div className={styles.field}>
-                    <label htmlFor="password">비밀번호</label>
+                    <div className={styles.labelRow}>
+                        <label htmlFor="password">비밀번호</label>
+                        {passwordInvalid && (
+                            <p className={styles.error} role="alert">
+                                <img src={errorIcon} alt="" />
+                                영문, 숫자, 특수문자를 조합한 8~16자로 입력해 주세요.
+                            </p>
+                        )}
+                    </div>
                     <div className={styles.inputBox}>
                         <img src={lockIcon} alt="" />
                         <input
@@ -75,13 +207,23 @@ export function SignupPage() {
                             type="password"
                             autoComplete="new-password"
                             placeholder="비밀번호를 입력해주세요."
+                            value={password}
+                            onChange={(event) => setPassword(event.target.value)}
                             required
                         />
                     </div>
                 </div>
 
                 <div className={styles.field}>
-                    <label htmlFor="passwordConfirm">비밀번호 확인</label>
+                    <div className={styles.labelRow}>
+                        <label htmlFor="passwordConfirm">비밀번호 확인</label>
+                        {confirmInvalid && (
+                            <p className={styles.error} role="alert">
+                                <img src={errorIcon} alt="" />
+                                비밀번호가 일치하지 않습니다.
+                            </p>
+                        )}
+                    </div>
                     <div className={styles.inputBox}>
                         <img src={lockIcon} alt="" />
                         <input
@@ -89,6 +231,8 @@ export function SignupPage() {
                             type="password"
                             autoComplete="new-password"
                             placeholder="비밀번호를 확인해주세요."
+                            value={passwordConfirm}
+                            onChange={(event) => setPasswordConfirm(event.target.value)}
                             required
                         />
                     </div>

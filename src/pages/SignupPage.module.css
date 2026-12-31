@@ -23,3 +23,38 @@
     font-weight: 500;
     cursor: pointer;
 }
+.codeButtonSent {
+    width: 100px;
+}
+
+.codeButton:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.codeBox {
+    flex: 1;
+    min-width: 0;
+}
+
+.codeLabelRow {
+    height: 22px;
+    align-items: center;
+}
+
+.timer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 12px;
+}
+
+.timer strong {
+    min-width: 39px;
+    color: var(--color-text-brand);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: right;
+}

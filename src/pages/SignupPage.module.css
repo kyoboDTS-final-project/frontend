@@ -1,0 +1,25 @@
+.emailRow {
+    display: flex;
+    gap: var(--space-8);
+}
+
+.emailRow .emailBox {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+}
+
+.codeButton {
+    width: 103px;
+    height: 42px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: #e7f3ea;
+    color: var(--color-text-brand);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}

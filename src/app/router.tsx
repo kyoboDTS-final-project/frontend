@@ -4,6 +4,7 @@ import { AuthLayout } from '../layout/AuthLayout'
 import { OrgLayout } from '../layout/AppShell'
 import { ExamsPage } from '../pages/ExamsPage'
 import { LoginPage } from '../pages/LoginPage'
+import { SignupPage } from '../pages/SignupPage'
 import { CallbackPage } from '../pages/CallbackPage'
 import { SelectOrgPage } from '../pages/SelectOrgPage'
 
@@ -14,7 +15,7 @@ export const router = createBrowserRouter([
     element: <AuthLayout />,
     children: [
       { path: 'login', element: <LoginPage /> },
-      { path: 'signup', element: null },
+      { path: 'signup', element: <SignupPage/> },
       { path: 'find-account', element: null },
       { path: 'select-org', element: <SelectOrgPage/> },
     ],
